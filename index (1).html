@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Enchanted Forest Adventure</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background-color: #eaf7ff;
+    text-align: center;
+    margin: 40px;
+  }
+  .story-part {
+    display: none;
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: 0.4s ease;
+  }
+  button {
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  button:hover {
+    background-color: #005fa3;
+  }
+  img {
+    max-width: 100%;
+    border-radius: 10px;
+  }
+  #restart-btn {
+    background-color: #ff6b6b;
+  }
+  #restart-btn:hover {
+    background-color: #ff4949;
+  }
+</style>
+</head>
+<body>
+
+<h1>🧙‍♂️ The Enchanted Forest Adventure 🌲</h1>
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3e5fa5d2e5.mp3?filename=fantasy-ambient-11276.mp3" type="audio/mp3">
+</audio>
+<button onclick="playMusic()">🎵 Play Background Music</button>
+
+<!-- START -->
+<div id="start" class="story-part" style="display: block;">
+  <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=60" alt="Forest">
+  <p>You stand at the edge of the Enchanted Forest, where magic and mystery dwell. Legends say a dragon guards a hidden crystal that grants one wish. What will you do?</p>
+  <button onclick="nextPart('path1')">Enter the forest bravely</button>
+  <button onclick="nextPart('path2')">Set up camp outside first</button>
+</div>
+
+<!-- PATH 1 -->
+<div id="path1" class="story-part">
+  <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=60" alt="Path">
+  <p>The forest hums with energy. As you walk deeper, a glowing fairy appears and giggles, “Follow me, traveler!”</p>
+  <button onclick="nextPart('path1a')">Follow the fairy</button>
+  <button onclick="nextPart('path1b')">Ignore her and take your own path</button>
+</div>
+
+<!-- PATH 1A -->
+<div id="path1a" class="story-part">
+  <img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?auto=format&fit=crop&w=800&q=60" alt="Fairy lights">
+  <p>The fairy leads you to a glowing lake. Beneath the water lies the crystal! But as you reach for it, the dragon rises from the mist. Surprisingly, it bows before you. You’ve proven your courage, and the crystal is yours!</p>
+  <button id="restart-btn" onclick="restart()">✨ Restart Adventure</button>
+</div>
+
+<!-- PATH 1B -->
+<div id="path1b" class="story-part">
+  <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=60" alt="Dark path">
+  <p>You walk alone through the dark path. Strange whispers echo around you. Suddenly, vines trap your legs! Just before you lose hope, the fairy appears again—“Should’ve followed me!” She frees you, but you return home shaken.</p>
+  <button id="restart-btn" onclick="restart()">✨ Restart Adventure</button>
+</div>
+
+<!-- PATH 2 -->
+<div id="path2" class="story-part">
+  <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?auto=format&fit=crop&w=800&q=60" alt="Campfire">
+  <p>You decide to camp outside the forest. As the fire crackles, a talking fox appears. “Wise choice,” it says. “But if you wish to uncover the forest’s secret, you must answer my riddle.”</p>
+  <button onclick="nextPart('path2a')">Answer the riddle</button>
+  <button onclick="nextPart('path2b')">Politely decline</button>
+</div>
+
+<!-- PATH 2A -->
+<div id="path2a" class="story-part">
+  <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=60" alt="Fox">
+  <p>“What runs but never walks, has a bed but never sleeps?” You smile. “A river!” The fox nods, impressed. It gives you a silver key—the key to the dragon’s cave. Your journey continues another day…</p>
+  <button id="restart-btn" onclick="restart()">✨ Restart Adventure</button>
+</div>
+
+<!-- PATH 2B -->
+<div id="path2b" class="story-part">
+  <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=60" alt="Storm">
+  <p>You refuse the riddle and fall asleep. But during the night, you dream of the forest calling your name. Maybe next time, you’ll be brave enough to enter…</p>
+  <button id="restart-btn" onclick="restart()">✨ Restart Adventure</button>
+</div>
+
+<script>
+  function nextPart(id) {
+    document.querySelectorAll('.story-part').forEach(el => el.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+  }
+
+  function restart() {
+    nextPart('start');
+  }
+
+  function playMusic() {
+    const bgm = document.getElementById('bgm');
+    bgm.volume = 0.3;
+    bgm.play();
+  }
+</script>
+
+</body>
+</html>
